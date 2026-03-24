@@ -1,0 +1,107 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0eadd; /* Un color crema como de cocina */
+    font-family: sans-serif;
+    color: #4a4a4a;
+}
+
+#game-container {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    background-color: #d2b48c; /* Color madera claro */
+    border: 5px solid #8b4513; /* Borde de madera oscura */
+    border-radius: 10px;
+    overflow: hidden; /* Evita que las notas se vean fuera del contenedor */
+}
+
+#track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#target-zone {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-top: 4px dashed #ffffff;
+}
+
+.key-feedback {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Estilo para los ingredientes (notas) que caen */
+.note {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 50%; /* Centrado en el carril */
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background-size: cover;
+
+    /* Animación de caída */
+    animation: fall linear;
+    animation-duration: 3s; /* Las notas tardarán 3 segundos en caer */
+}
+
+/* Diferentes "ingredientes" con colores */
+.note.tomato { background-color: #ff6347; }
+.note.lettuce { background-color: #90ee90; }
+.note.onion { background-color: #f5deb3; }
+
+/* Animación de caída */
+@keyframes fall {
+    from {
+        top: -50px; /* Empieza justo arriba de la pantalla */
+    }
+    to {
+        top: 600px; /* Termina justo abajo */
+    }
+}
+
+#score-display {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+
+#start-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid #8b4513;
+    background-color: #ffc107;
+}
+
+/* Estilo para la tecla cuando se pulsa */
+.key-feedback.active {
+    background-color: #ffc107;
+    transform: translateX(-50%) scale(1.1);
+}

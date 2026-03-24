@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritmo a la Carta</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Ritmo a la Carta</h1>
+    <div id="game-container">
+        <!-- El carril por donde caerán los ingredientes -->
+        <div id="track"></div>
+        
+        <!-- La zona donde el jugador debe pulsar -->
+        <div id="target-zone">
+            <div class="key-feedback" id="key-d">D</div>
+        </div>
+
+        <!-- Muestra el puntaje -->
+        <div id="score-display">Puntaje: 0</div>
+    </div>
+
+    <button id="start-button">¡Empezar a Cocinar!</button>
+
+    <!-- Pista de audio para el juego -->
+    <!-- Reemplaza 'tu_musica.mp3' con un archivo de música que tengas en la misma carpeta -->
+    <audio id="game-audio" src="tu_musica.mp3"></audio>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
