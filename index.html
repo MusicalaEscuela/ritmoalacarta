@@ -1,35 +1,141 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritmo a la Carta</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritmo a la Carta · Musicala</title>
+  <meta
+    name="description"
+    content="Minijuego musical de ritmo de Musicala. Presiona en el momento justo y arma la receta sonora."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
 
-    <h1>Ritmo a la Carta</h1>
-    <div id="game-container">
-        <!-- El carril por donde caerán los ingredientes -->
-        <div id="track"></div>
-        
-        <!-- La zona donde el jugador debe pulsar -->
-        <div id="target-zone">
-            <div class="key-feedback" id="key-d">D</div>
+  <main class="app" aria-label="Minijuego Ritmo a la Carta de Musicala">
+    <header class="hero">
+      <div class="brand-card">
+        <img
+          class="brand-logo"
+          src="./logo.png"
+          alt="Logo de Musicala"
+          onerror="this.style.display='none'"
+        >
+        <div>
+          <p class="eyebrow">Minijuego Musicala</p>
+          <h1>Ritmo a la Carta</h1>
+          <p class="subtitle">
+            Atrapa los ingredientes musicales en el pulso correcto y cocina una receta llena de ritmo.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Área principal del juego">
+      <aside class="panel panel--info" aria-label="Instrucciones y estado del juego">
+        <div class="panel-header">
+          <span class="panel-icon">🍳</span>
+          <div>
+            <h2>Cómo jugar</h2>
+            <p>Presiona cuando el ingrediente llegue al plato.</p>
+          </div>
         </div>
 
-        <!-- Muestra el puntaje -->
-        <div id="score-display">Puntaje: 0</div>
-    </div>
+        <div class="instructions">
+          <div class="instruction-item">
+            <span>D</span>
+            <p>Tecla principal</p>
+          </div>
+          <div class="instruction-item">
+            <span>␣</span>
+            <p>También sirve espacio</p>
+          </div>
+          <div class="instruction-item">
+            <span>👆</span>
+            <p>En celular, toca el plato</p>
+          </div>
+        </div>
 
-    <button id="start-button">¡Empezar a Cocinar!</button>
+        <div class="stats-grid" aria-label="Marcadores del juego">
+          <article class="stat-card">
+            <span>Puntaje</span>
+            <strong id="score-display">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Combo</span>
+            <strong id="combo-display">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Precisión</span>
+            <strong id="accuracy-display">100%</strong>
+          </article>
+          <article class="stat-card">
+            <span>Racha máx.</span>
+            <strong id="best-combo-display">0</strong>
+          </article>
+        </div>
 
-    <!-- Pista de audio para el juego -->
-    <!-- Reemplaza 'tu_musica.mp3' con un archivo de música que tengas en la misma carpeta -->
-    <audio id="game-audio" src="tu_musica.mp3"></audio>
+        <div class="tip-box">
+          <strong>Tip:</strong>
+          <span>Es mejor esperar medio segundo que apretar por pánico. El caos ya lo aporta la vida, no el juego.</span>
+        </div>
+      </aside>
 
-    <!-- Enlace al archivo JavaScript -->
-    <script src="script.js"></script>
+      <section class="game-card" aria-label="Tablero de juego">
+        <div class="game-topbar">
+          <div>
+            <p class="eyebrow">Nivel inicial</p>
+            <h2>Receta del ritmo</h2>
+          </div>
+          <button class="ghost-button" id="sound-button" type="button" aria-pressed="false">
+            🔊 Sonido
+          </button>
+        </div>
 
+        <div id="game-container" class="game-container">
+          <div class="track-label">Pulso</div>
+          <div id="track" class="track" aria-hidden="true"></div>
+
+          <div id="target-zone" class="target-zone" role="button" tabindex="0" aria-label="Zona para tocar el ritmo">
+            <div class="plate-glow" aria-hidden="true"></div>
+            <div class="plate">
+              <span class="plate-line"></span>
+              <span id="key-d" class="key-feedback">D</span>
+            </div>
+          </div>
+
+          <div id="floating-feedback" class="floating-feedback" aria-live="polite"></div>
+          <div id="countdown" class="countdown" aria-live="polite"></div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Progreso de la partida">
+          <span>Progreso</span>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="start-button" class="primary-button" type="button">
+            Empezar a cocinar
+          </button>
+          <p id="game-message" class="game-message">
+            Usa audífonos si puedes. Sí, el navegador necesita que tú inicies el audio porque aparentemente hasta el sonido pide permiso.
+          </p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
 </body>
 </html>
